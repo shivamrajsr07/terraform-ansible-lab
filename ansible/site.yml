@@ -1,0 +1,18 @@
+---
+- name: Configure and verify one web VM at a time
+  hosts: web
+  become: true
+  order: sorted
+  serial: 1
+  any_errors_fatal: true
+  roles:
+    - web
+
+- name: Configure tools VMs one at a time
+  hosts: tools
+  become: true
+  order: sorted
+  serial: 1
+  any_errors_fatal: true
+  roles:
+    - tools

@@ -1,0 +1,38 @@
+---
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Publish the home page and health page
+  ansible.builtin.copy:
+    dest: "/var/www/html/{{ item.filename }}"
+    content: "{{ item.body }}\n"
+    owner: root
+    group: root
+    mode: '0644'
+  loop:
+    - filename: index.html
+      body: "Served by {{ inventory_hostname }}"
+    - filename: health.html
+      body: "OK"
+  loop_control:
+    label: "{{ item.filename }}"
+
+- name: Start Nginx and enable it at boot
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Verify that Nginx serves the expected health page
+  ansible.builtin.uri:
+    url: http://127.0.0.1/health.html
+    status_code: 200
+    return_content: true
+  register: health_response
+  failed_when: >-
+    (health_response.status | default(0)) != 200 or
+    (health_response.content | default('') | trim) != 'OK'
