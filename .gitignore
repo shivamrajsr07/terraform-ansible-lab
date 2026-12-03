@@ -1,0 +1,24 @@
+# Python environments and generated files
+.venv/
+.venv-1/
+__pycache__/
+*.pyc
+
+# Terraform provider downloads, local state, and saved plans
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Local Terraform inputs; keep the example for collaborators
+*.tfvars
+*.tfvars.json
+
+# Local environment variables and macOS files
+.env
+.env.local
+.DS_Store
